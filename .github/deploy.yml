@@ -1,0 +1,23 @@
+
+name: Deploy
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - run: docker build . -t venkatselde/next-js-apps
+    - run: echo "${{secrets:DOCKER_SECRET}}" | docker login -u ${{sectrets:DOCKER_USER}} --password-stdin
+    - run: docker push venkatselfde/next-js-apps:latest
+
+  
+
+  
